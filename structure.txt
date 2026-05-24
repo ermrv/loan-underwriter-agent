@@ -1,0 +1,58 @@
+loan-underwriter-agent/
+
+├── app/
+│
+│   ├── workflow/
+│   │   ├── graph.py
+│   │   ├── routing.py
+│   │   ├── state.py
+│   │   └── registry.py
+│   │
+│   ├── nodes/
+│   │   ├── extraction_node.py
+│   │   ├── validation_node.py
+│   │   ├── underwriting_node.py
+│   │   ├── persistence_node.py
+│   │   └── human_review_node.py
+│   │
+│   ├── prompts/
+│   │   ├── extraction_prompt.py
+│   │   ├── underwriting_prompt.py
+│   │   └── validation_prompt.py
+│   │
+│   ├── schemas/
+│   │   ├── extraction_schema.py
+│   │   ├── underwriting_schema.py
+│   │   └── application_schema.py
+│   │
+│   ├── chains/
+│   │   ├── extraction_chain.py
+│   │   └── underwriting_chain.py
+│   │
+│   ├── observability/
+│   │   ├── logger.py
+│   │   └── langsmith.py
+│   │
+│   ├── config/
+│   │   └── settings.py
+│   │
+│   └── utils/
+│       └── mcp_client.py
+│
+├── mcp/
+│   ├── ocr_server.py
+│   └── mongodb_server.py
+│
+├── docs/
+│   ├── aadhaar/
+│   ├── salary_slips/
+│   └── bank_statements/
+│
+├── tests/
+│
+├── main.py
+│
+├── pyproject.toml
+├── uv.lock
+├── .env
+└── README.md
