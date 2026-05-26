@@ -261,5 +261,5 @@ def list_applications():
 # =========================
 
 if __name__ == "__main__":
-
-    mcp.run()
+    print("Manogo DB mcp server started")
+    mcp.run(transport="sse", port=os.getenv("MONGODB_SERVER_PORT"))

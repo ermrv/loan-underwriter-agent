@@ -1,0 +1,8 @@
+1. import the port and host for mcp servers from the single .env file
+2. check how can we add description in tools, so that llm can understand the tools better, the request structure and response and all. Is it done by default.
+3. Get the mongodb mcp up and running
+4. Get the ocr node working
+5. Get the kyc node working
+6. Get the fraud check node working
+7. Get the fianlisation node working
+8. Create a stream lint ui streams and get it tested E2E

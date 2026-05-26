@@ -152,6 +152,22 @@
         "documentation": {}
     },
     {
+        "label": "TypedDict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "Optional",
         "importPath": "typing",
         "description": "typing",
@@ -408,6 +424,55 @@
         "documentation": {}
     },
     {
+        "label": "MCPClient",
+        "importPath": "app.mcp_clients.mcp_client",
+        "description": "app.mcp_clients.mcp_client",
+        "isExtraImport": true,
+        "detail": "app.mcp_clients.mcp_client",
+        "documentation": {}
+    },
+    {
+        "label": "httpx",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "httpx",
+        "description": "httpx",
+        "detail": "httpx",
+        "documentation": {}
+    },
+    {
+        "label": "ocr_mcp",
+        "importPath": "app.mcp_clients.client_registry",
+        "description": "app.mcp_clients.client_registry",
+        "isExtraImport": true,
+        "detail": "app.mcp_clients.client_registry",
+        "documentation": {}
+    },
+    {
+        "label": "mongo_mcp",
+        "importPath": "app.mcp_clients.client_registry",
+        "description": "app.mcp_clients.client_registry",
+        "isExtraImport": true,
+        "detail": "app.mcp_clients.client_registry",
+        "documentation": {}
+    },
+    {
+        "label": "ocr_mcp",
+        "importPath": "app.mcp_clients.client_registry",
+        "description": "app.mcp_clients.client_registry",
+        "isExtraImport": true,
+        "detail": "app.mcp_clients.client_registry",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
         "label": "load_dotenv",
         "importPath": "dotenv",
         "description": "dotenv",
@@ -479,6 +544,65 @@
         "description": "PIL",
         "isExtraImport": true,
         "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "threading",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "threading",
+        "description": "threading",
+        "detail": "threading",
+        "documentation": {}
+    },
+    {
+        "label": "asyncio",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "asyncio",
+        "description": "asyncio",
+        "detail": "asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "MultiServerMCPClient",
+        "importPath": "langchain_mcp_adapters.client",
+        "description": "langchain_mcp_adapters.client",
+        "isExtraImport": true,
+        "detail": "langchain_mcp_adapters.client",
+        "documentation": {}
+    },
+    {
+        "label": "MultiServerMCPClient",
+        "importPath": "langchain_mcp_adapters.client",
+        "description": "langchain_mcp_adapters.client",
+        "isExtraImport": true,
+        "detail": "langchain_mcp_adapters.client",
+        "documentation": {}
+    },
+    {
+        "label": "extraction_node",
+        "importPath": "app.nodes.extraction_node",
+        "description": "app.nodes.extraction_node",
+        "isExtraImport": true,
+        "detail": "app.nodes.extraction_node",
+        "documentation": {}
+    },
+    {
+        "label": "state",
+        "importPath": "app.workflow",
+        "description": "app.workflow",
+        "isExtraImport": true,
+        "detail": "app.workflow",
         "documentation": {}
     },
     {
@@ -1013,192 +1137,273 @@
         "documentation": {}
     },
     {
+        "label": "ocr_mcp",
+        "kind": 5,
+        "importPath": "app.mcp_clients.client_registry",
+        "description": "app.mcp_clients.client_registry",
+        "peekOfCode": "ocr_mcp = MCPClient(\n    \"http://localhost:8001/sse\"\n)\nmongo_mcp = MCPClient(\n    \"http://localhost:8002/sse\"\n)",
+        "detail": "app.mcp_clients.client_registry",
+        "documentation": {}
+    },
+    {
+        "label": "mongo_mcp",
+        "kind": 5,
+        "importPath": "app.mcp_clients.client_registry",
+        "description": "app.mcp_clients.client_registry",
+        "peekOfCode": "mongo_mcp = MCPClient(\n    \"http://localhost:8002/sse\"\n)",
+        "detail": "app.mcp_clients.client_registry",
+        "documentation": {}
+    },
+    {
+        "label": "MCPClient",
+        "kind": 6,
+        "importPath": "app.mcp_clients.mcp_client",
+        "description": "app.mcp_clients.mcp_client",
+        "peekOfCode": "class MCPClient:\n    def __init__(self, base_url: str, timeout: int = 60):\n        self.base_url = base_url.rstrip(\"/\")\n        self.client = httpx.AsyncClient(timeout=timeout)\n    # ====================================\n    # GENERIC REQUEST\n    # ====================================\n    async def request(\n        self, method: str, endpoint: str, payload: dict = None, params: dict = None\n    ):",
+        "detail": "app.mcp_clients.mcp_client",
+        "documentation": {}
+    },
+    {
+        "label": "LoanUnderwritingState",
+        "kind": 6,
+        "importPath": "app.workflow.state",
+        "description": "app.workflow.state",
+        "peekOfCode": "class LoanUnderwritingState(TypedDict):\n    # ====================================\n    # INPUT FILES\n    # ====================================\n    aadhaar_path: str\n    salary_slip_path: str\n    bank_statement_path: str\n    # ====================================\n    # OCR OUTPUTS\n    # ====================================",
+        "detail": "app.workflow.state",
+        "documentation": {}
+    },
+    {
         "label": "CustomerSchema",
         "kind": 6,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "class CustomerSchema(BaseModel):\n    name: str\n    aadhaar_last4: str\n    phone: str\nclass SalarySchema(BaseModel):\n    monthly_salary: int\n    company_name: str\nclass BankSchema(BaseModel):\n    avg_balance: int",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "SalarySchema",
         "kind": 6,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "class SalarySchema(BaseModel):\n    monthly_salary: int\n    company_name: str\nclass BankSchema(BaseModel):\n    avg_balance: int\n    emi_count: int\n    bounced_cheques: int\nclass RiskSchema(BaseModel):\n    risk_score: int = 0",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "BankSchema",
         "kind": 6,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "class BankSchema(BaseModel):\n    avg_balance: int\n    emi_count: int\n    bounced_cheques: int\nclass RiskSchema(BaseModel):\n    risk_score: int = 0\n    status: str = \"PENDING\"\n    remarks: Optional[str] = None\nclass LoanApplicationSchema(BaseModel):",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "RiskSchema",
         "kind": 6,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "class RiskSchema(BaseModel):\n    risk_score: int = 0\n    status: str = \"PENDING\"\n    remarks: Optional[str] = None\nclass LoanApplicationSchema(BaseModel):\n    application_id: str\n    customer: CustomerSchema\n    salary_details: SalarySchema\n    bank_details: BankSchema\n    risk_analysis: RiskSchema = Field(",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "LoanApplicationSchema",
         "kind": 6,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "class LoanApplicationSchema(BaseModel):\n    application_id: str\n    customer: CustomerSchema\n    salary_details: SalarySchema\n    bank_details: BankSchema\n    risk_analysis: RiskSchema = Field(\n        default_factory=RiskSchema\n    )\n# =========================\n# CREATE",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "create_application",
         "kind": 2,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "def create_application(\n    data: dict\n):\n    validated = LoanApplicationSchema(\n        **data\n    )\n    result = db.loan_applications.insert_one(\n        validated.model_dump()\n    )\n    return {",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "get_application",
         "kind": 2,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "def get_application(\n    application_id: str\n):\n    document = db.loan_applications.find_one({\n        \"application_id\": application_id\n    })\n    if not document:\n        return None\n    document[\"_id\"] = str(document[\"_id\"])\n    return document",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "update_application_field",
         "kind": 2,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "def update_application_field(\n    application_id: str,\n    field_name: str,\n    value: Any\n):\n    result = db.loan_applications.update_one(\n        {\n            \"application_id\": application_id\n        },\n        {",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "update_nested_field",
         "kind": 2,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "def update_nested_field(\n    application_id: str,\n    field_path: str,\n    value: Any\n):\n    \"\"\"\n    Example field_path:\n    customer.name\n    risk_analysis.risk_score\n    bank_details.avg_balance",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "delete_application",
         "kind": 2,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "def delete_application(\n    application_id: str\n):\n    result = db.loan_applications.delete_one({\n        \"application_id\": application_id\n    })\n    return {\n        \"deleted_count\": result.deleted_count\n    }\n# =========================",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "list_applications",
         "kind": 2,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "def list_applications():\n    documents = list(\n        db.loan_applications.find({})\n    )\n    for doc in documents:\n        doc[\"_id\"] = str(doc[\"_id\"])\n    return documents\n# =========================\n# RUN SERVER\n# =========================",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "MONGO_URI",
         "kind": 5,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "MONGO_URI = os.getenv(\"MONGO_URI\")\nMONGO_DB = os.getenv(\"MONGO_DB\")\nclient = MongoClient(MONGO_URI)\ndb = client[MONGO_DB]\n# =========================\n# MCP SERVER\n# =========================\nmcp = FastMCP(\"mongodb-server\")\n# =========================\n# SCHEMAS",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "MONGO_DB",
         "kind": 5,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "MONGO_DB = os.getenv(\"MONGO_DB\")\nclient = MongoClient(MONGO_URI)\ndb = client[MONGO_DB]\n# =========================\n# MCP SERVER\n# =========================\nmcp = FastMCP(\"mongodb-server\")\n# =========================\n# SCHEMAS\n# =========================",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "client",
         "kind": 5,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "client = MongoClient(MONGO_URI)\ndb = client[MONGO_DB]\n# =========================\n# MCP SERVER\n# =========================\nmcp = FastMCP(\"mongodb-server\")\n# =========================\n# SCHEMAS\n# =========================\nclass CustomerSchema(BaseModel):",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "db",
         "kind": 5,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "db = client[MONGO_DB]\n# =========================\n# MCP SERVER\n# =========================\nmcp = FastMCP(\"mongodb-server\")\n# =========================\n# SCHEMAS\n# =========================\nclass CustomerSchema(BaseModel):\n    name: str",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "mcp",
         "kind": 5,
-        "importPath": "mcp_servers.db_mcp_server.mongodb_mcp_server",
-        "description": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "importPath": "mcp_servers.mongodb_mcp_server",
+        "description": "mcp_servers.mongodb_mcp_server",
         "peekOfCode": "mcp = FastMCP(\"mongodb-server\")\n# =========================\n# SCHEMAS\n# =========================\nclass CustomerSchema(BaseModel):\n    name: str\n    aadhaar_last4: str\n    phone: str\nclass SalarySchema(BaseModel):\n    monthly_salary: int",
-        "detail": "mcp_servers.db_mcp_server.mongodb_mcp_server",
+        "detail": "mcp_servers.mongodb_mcp_server",
         "documentation": {}
     },
     {
         "label": "extract_pdf_text",
         "kind": 2,
-        "importPath": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "description": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
+        "importPath": "mcp_servers.ocr_mcp_server",
+        "description": "mcp_servers.ocr_mcp_server",
         "peekOfCode": "def extract_pdf_text(path: str) -> str:\n    full_text = []\n    with pdfplumber.open(path) as pdf:\n        for page in pdf.pages:\n            text = page.extract_text()\n            if text:\n                full_text.append(text)\n    return \"\\n\".join(full_text)\n@mcp.tool()\ndef extract_image_text(path: str) -> str:",
-        "detail": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
+        "detail": "mcp_servers.ocr_mcp_server",
         "documentation": {}
     },
     {
         "label": "extract_image_text",
         "kind": 2,
-        "importPath": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "description": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "peekOfCode": "def extract_image_text(path: str) -> str:\n    image = Image.open(path)\n    text = pytesseract.image_to_string(image)\n    return text\n@mcp.tool()\ndef ocr_confidence(path: str) -> float:\n    image = Image.open(path)\n    data = pytesseract.image_to_data(\n        image,\n        output_type=pytesseract.Output.DICT",
-        "detail": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
+        "importPath": "mcp_servers.ocr_mcp_server",
+        "description": "mcp_servers.ocr_mcp_server",
+        "peekOfCode": "def extract_image_text(path: str) -> str:\n    image = Image.open(path)\n    text = pytesseract.image_to_string(image)\n    return text\n@mcp.tool()\ndef ocr_confidence(path: str) -> float:\n    image = Image.open(path)\n    data = pytesseract.image_to_data(image, output_type=pytesseract.Output.DICT)\n    confidences = []\n    for conf in data[\"conf\"]:",
+        "detail": "mcp_servers.ocr_mcp_server",
         "documentation": {}
     },
     {
         "label": "ocr_confidence",
         "kind": 2,
-        "importPath": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "description": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "peekOfCode": "def ocr_confidence(path: str) -> float:\n    image = Image.open(path)\n    data = pytesseract.image_to_data(\n        image,\n        output_type=pytesseract.Output.DICT\n    )\n    confidences = []\n    for conf in data[\"conf\"]:\n        if conf != \"-1\":\n            confidences.append(float(conf))",
-        "detail": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
+        "importPath": "mcp_servers.ocr_mcp_server",
+        "description": "mcp_servers.ocr_mcp_server",
+        "peekOfCode": "def ocr_confidence(path: str) -> float:\n    image = Image.open(path)\n    data = pytesseract.image_to_data(image, output_type=pytesseract.Output.DICT)\n    confidences = []\n    for conf in data[\"conf\"]:\n        if conf != \"-1\":\n            confidences.append(float(conf))\n    if not confidences:\n        return 0\n    return sum(confidences) / len(confidences)",
+        "detail": "mcp_servers.ocr_mcp_server",
         "documentation": {}
     },
     {
         "label": "mcp",
         "kind": 5,
-        "importPath": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "description": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
-        "peekOfCode": "mcp = FastMCP(\"ocr-server\")\n@mcp.tool()\ndef extract_pdf_text(path: str) -> str:\n    full_text = []\n    with pdfplumber.open(path) as pdf:\n        for page in pdf.pages:\n            text = page.extract_text()\n            if text:\n                full_text.append(text)\n    return \"\\n\".join(full_text)",
-        "detail": "mcp_servers.ocr_mcp_server.ocr_mcp_server",
+        "importPath": "mcp_servers.ocr_mcp_server",
+        "description": "mcp_servers.ocr_mcp_server",
+        "peekOfCode": "mcp = FastMCP(\"ocr-server\",port=9091)\n@mcp.tool()\ndef extract_pdf_text(path: str) -> str:\n    full_text = []\n    with pdfplumber.open(path) as pdf:\n        for page in pdf.pages:\n            text = page.extract_text()\n            if text:\n                full_text.append(text)\n    return \"\\n\".join(full_text)",
+        "detail": "mcp_servers.ocr_mcp_server",
+        "documentation": {}
+    },
+    {
+        "label": "listen_for_errors",
+        "kind": 2,
+        "importPath": "app_starter",
+        "description": "app_starter",
+        "peekOfCode": "def listen_for_errors(process, app_name):\n    while True:\n        output = process.stderr.readline()\n        if not output:\n            break\n        print(f\"\\n[ERROR] [{app_name}] \" f\"{output.decode().strip()}\")\n# ============================================\n# START APPLICATION\n# ============================================\ndef start_application(app_config):",
+        "detail": "app_starter",
+        "documentation": {}
+    },
+    {
+        "label": "start_application",
+        "kind": 2,
+        "importPath": "app_starter",
+        "description": "app_starter",
+        "peekOfCode": "def start_application(app_config):\n    app_name = app_config[\"name\"]\n    print(f\"\\nStarting: {app_name}\")\n    try:\n        process = subprocess.Popen(\n            app_config[\"command\"],\n            creationflags=(\n                subprocess.CREATE_NEW_CONSOLE if sys.platform == \"win32\" else 0\n            ),\n            stderr=subprocess.PIPE,",
+        "detail": "app_starter",
+        "documentation": {}
+    },
+    {
+        "label": "wait_until_all_started",
+        "kind": 2,
+        "importPath": "app_starter",
+        "description": "app_starter",
+        "peekOfCode": "def wait_until_all_started():\n    print(\"\\nWaiting for applications...\\n\")\n    time.sleep(5)\n    failed_apps = []\n    for index, process in enumerate(RUNNING_PROCESSES):\n        return_code = process.poll()\n        if return_code is not None:\n            failed_apps.append(APPLICATIONS[index][\"name\"])\n    if failed_apps:\n        print(\"\\n===================================\")",
+        "detail": "app_starter",
         "documentation": {}
     },
     {
         "label": "main",
         "kind": 2,
-        "importPath": "main",
-        "description": "main",
-        "peekOfCode": "def main():\n    print(\"Hello from loan-underwriter-agent!\")\nif __name__ == \"__main__\":\n    main()",
-        "detail": "main",
+        "importPath": "app_starter",
+        "description": "app_starter",
+        "peekOfCode": "def main():\n    print(\"\\n===================================\")\n    print(\"STARTING ALL APPLICATIONS\")\n    print(\"===================================\\n\")\n    for app in APPLICATIONS:\n        start_application(app)\n        time.sleep(1)\n    wait_until_all_started()\n# ============================================\n# ENTRYPOINT",
+        "detail": "app_starter",
+        "documentation": {}
+    },
+    {
+        "label": "APPLICATIONS",
+        "kind": 5,
+        "importPath": "app_starter",
+        "description": "app_starter",
+        "peekOfCode": "APPLICATIONS = [\n    {\n        \"name\": \"OCR MCP Server\",\n        \"command\": [\n            \"uv\",\n            \"run\",\n            \"python\",\n            \"mcp_servers/ocr_mcp_server.py\",\n        ],\n    },",
+        "detail": "app_starter",
+        "documentation": {}
+    },
+    {
+        "label": "RUNNING_PROCESSES",
+        "kind": 5,
+        "importPath": "app_starter",
+        "description": "app_starter",
+        "peekOfCode": "RUNNING_PROCESSES = []\n# ============================================\n# ERROR LISTENER\n# ============================================\ndef listen_for_errors(process, app_name):\n    while True:\n        output = process.stderr.readline()\n        if not output:\n            break\n        print(f\"\\n[ERROR] [{app_name}] \" f\"{output.decode().strip()}\")",
+        "detail": "app_starter",
         "documentation": {}
     }
 ]

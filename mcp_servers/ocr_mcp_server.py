@@ -1,12 +1,13 @@
 import pdfplumber
 import pytesseract
-
+import os
 from PIL import Image
+
+from dotenv import load_dotenv
 
 from mcp.server.fastmcp import FastMCP
 
-
-mcp = FastMCP("ocr-server")
+mcp = FastMCP("ocr-server",port=9091)
 
 
 @mcp.tool()
@@ -42,10 +43,7 @@ def ocr_confidence(path: str) -> float:
 
     image = Image.open(path)
 
-    data = pytesseract.image_to_data(
-        image,
-        output_type=pytesseract.Output.DICT
-    )
+    data = pytesseract.image_to_data(image, output_type=pytesseract.Output.DICT)
 
     confidences = []
 
@@ -63,5 +61,5 @@ def ocr_confidence(path: str) -> float:
 
 
 if __name__ == "__main__":
-
-    mcp.run()
+    print("OCR mcp server started")
+    mcp.run(transport="sse")
